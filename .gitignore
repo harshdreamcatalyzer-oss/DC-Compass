@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+client/dist/
+.vite/
+
+# Netlify local state
+.netlify/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Coverage output
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
