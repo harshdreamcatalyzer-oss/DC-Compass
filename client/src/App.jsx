@@ -9,6 +9,7 @@ import Questionnaire from './pages/Questionnaire'
 import Report from './pages/Report'
 import AdminSchools from './pages/AdminSchools'
 import AdminSchoolEdit from './pages/AdminSchoolEdit'
+import AdminSchoolDiscovery from './pages/AdminSchoolDiscovery'
 
 export default function App() {
   const [session, setS] = useState(getSession())
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/app/questions" element={<Guard role="parent"><Questionnaire session={session} /></Guard>} />
         <Route path="/app/report" element={<Guard role="parent"><Report session={session} /></Guard>} />
         <Route path="/admin" element={<Guard role="admin"><AdminSchools /></Guard>} />
+        <Route path="/admin/discovery" element={<Guard role="admin"><AdminSchoolDiscovery /></Guard>} />
         <Route path="/admin/schools/:id" element={<Guard role="admin"><AdminSchoolEdit /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

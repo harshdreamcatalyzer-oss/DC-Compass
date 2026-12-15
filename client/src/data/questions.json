@@ -1,1 +1,611 @@
-[{"id":"A01","m":"A","construct":"Age eligibility / gating","text":"What is your child's date of birth?","type":"Date","options":["Date picker"],"required":true},{"id":"A02","m":"A","construct":"Admission planning","text":"For which academic session are you seeking admission?","type":"Single select","options":["2027–28","2028–29","2029–30","Other / undecided"],"required":true},{"id":"A03","m":"A","construct":"Location / feasibility","text":"Which locality or area should we use as the starting point for school discovery?","type":"Location","options":["City","locality","PIN code","optional map pin"],"required":true},{"id":"A04","m":"A","construct":"School format","text":"Which arrangements would you genuinely consider? Select all that apply.","type":"Multi-select","options":["Day school","Day school with extended care","Day boarding","Boarding","Open to discussing options"],"required":true},{"id":"A05","m":"A","construct":"Mobility","text":"How likely is a change of city or country for your family during the next 5 years?","type":"Single select","options":["Very unlikely","Possible within the same city","Possible to another Indian city","Possible outside India","Already planned","Unsure"],"required":true},{"id":"B01","m":"B","construct":"D1 — Learning & Exploration Orientation","text":"Think of a new toy, puzzle or activity your child has not seen before. What do they most often do first?","type":"Single select","options":["Try it immediately","Watch someone demonstrate","Ask questions before trying","Ask an adult to join or guide them","Move on unless invited","Response varies by activity"],"required":true},{"id":"B02","m":"B","construct":"D1 — Learning & Exploration Orientation","text":"When an activity does not work on the first attempt, what have you most often observed?","type":"Single select","options":["Try another way independently","Repeat the same attempt","Ask for help","Pause and return later","Become upset or leave the activity","Varies / not enough examples"],"required":true},{"id":"B03","m":"B","construct":"D2 — Language & Communication Preferences","text":"In which language(s) does your child most comfortably explain a recent event or tell you what happened during the day?","type":"Multi-select","options":["Marathi","Hindi","English","Other Indian language(s)","More than one language equally","Child uses gestures / short phrases / still developing","Prefer to specify"],"required":true},{"id":"B04","m":"B","construct":"D6 — Creative & Physical Development","text":"Which activities has your child voluntarily returned to more than once in the past month? Select up to 3.","type":"Multi-select (max 3)","options":["Drawing / craft","Music / dance","Pretend play / storytelling","Building / construction","Outdoor movement / sport","Nature / collecting / observing","Books / puzzles","Digital games / media","None noticed","Other"],"required":true},{"id":"B05","m":"B","construct":"D1 — Learning & Exploration Orientation","text":"When your child asks how or why something works, what usually happens next?","type":"Single select","options":["They explore or test it","They listen to an explanation","They ask more questions","They connect it to something they know","They lose interest quickly","This is not something I have noticed"],"required":true},{"id":"B06","m":"B","construct":"D3 — Social & Emotional Development Priorities","text":"In a new group of children, what have you most often seen your child do?","type":"Single select","options":["Join play quickly","Watch first, then join","Prefer one familiar child","Prefer adult-led interaction initially","Choose solitary play","Varies by setting"],"required":true},{"id":"B07","m":"B","construct":"D4 — Academic Structure & Practice","text":"When following a familiar routine (for example, getting ready or completing a simple activity), what level of reminder does your child usually need?","type":"Single select","options":["Usually follows it independently","One reminder","Several reminders","Needs an adult alongside","Routine varies / not established"],"required":true},{"id":"B08","m":"B","construct":"D6 — Creative & Physical Development","text":"Which description best fits your child's recent play and movement preferences?","type":"Single select","options":["Usually seeks active movement","Usually prefers quieter / seated play","Moves between both","Prefers adult-led movement","Depends strongly on setting / energy"],"required":true},{"id":"B09","m":"B","construct":"D2 — Language & Communication Preferences","text":"When an unfamiliar adult speaks to your child in a language they know, what is the usual response?","type":"Single select","options":["Responds comfortably","Understands but takes time to respond","Prefers a familiar adult to interpret initially","Uses another familiar language","Response varies / not observed"],"required":true},{"id":"B10","m":"B","construct":"D1 — Learning & Exploration Orientation","text":"When your child is interested in a topic, how do they usually engage over several days?","type":"Single select","options":["Return to it repeatedly","Talk about it but move between interests","Prefer an adult to extend the activity","Engage briefly then move on","Not sure / no clear pattern"],"required":true},{"id":"C01","m":"C","construct":"D4 vs D5","text":"Assume two schools are equally safe, have comparable teachers and cost the same. Which classroom approach would you lean towards for the first years of primary school?","type":"Forced choice with middle option","options":["A: Clear daily structure, sequenced lessons and regular guided practice","B: More open-ended exploration, projects and child-led investigations","C: A deliberate balance","D: Need more detail before choosing"],"required":true},{"id":"C02","m":"C","construct":"D4 — Academic Structure & Practice","text":"A child understands a concept during class but makes mistakes when applying it independently. Which school response would you most value?","type":"Situational single select","options":["More guided practice and short review exercises","A different explanation and individual check-in","A practical activity showing the concept in use","Time to retry independently with feedback","A combination, depending on the child"],"required":true},{"id":"C03","m":"C","construct":"D5 — Conceptual & Inquiry-Based Learning","text":"A school has limited timetable space. Which activity would you be least willing to reduce?","type":"Best-worst pair / single selection","options":["Hands-on science and discovery","Reading, storytelling and discussion","Guided numeracy/literacy practice","Art, music or movement","Collaborative projects"],"required":true},{"id":"C04","m":"C","construct":"D4 — Academic Structure & Practice","text":"Which progress update would be most useful to you each term?","type":"Single select","options":["A clear summary of skills mastered and next steps","Examples of the child's work and projects","Teacher narrative about participation and development","Test / worksheet performance with topic-wise gaps","A combination of these"],"required":true},{"id":"C05","m":"C","construct":"D5 — Conceptual & Inquiry-Based Learning","text":"Your child repeatedly asks questions that take the class beyond the planned lesson. What would you prefer the teacher to do most often?","type":"Situational single select","options":["Briefly explore the question with the class","Note it for a later project or activity","Answer it and return to the planned lesson","Encourage the child to investigate with guidance","Depends on the lesson objective"],"required":true},{"id":"C06","m":"C","construct":"D4 — Academic Structure & Practice","text":"Which homework pattern would fit your family and your expectations for a child in early primary?","type":"Single select","options":["Little or no routine homework","Short practice on most school days","A few substantial tasks or projects each week","Reading / family activities rather than written work","Depends on the child's needs and workload"],"required":true},{"id":"C07","m":"C","construct":"D5 — Conceptual & Inquiry-Based Learning","text":"If a school could strengthen only one of these in its primary programme, which would you choose?","type":"Forced choice","options":["Connecting concepts to real-life situations","Building strong foundational reading and numeracy","Student questioning, discussion and investigation","Repeated practice until core skills are secure","I would not choose without knowing current strengths"],"required":true},{"id":"C08","m":"C","construct":"D4 / D5","text":"Which balance would you prefer if classroom time had to be divided between teacher-led instruction and independent/group activity?","type":"Allocation (100 points)","options":["Teacher-guided instruction","Independent / small-group exploration. Must total 100."],"required":true},{"id":"C09","m":"C","construct":"D2 — Language & Communication Preferences","text":"For the first two years of primary school, which language arrangement would you choose if the school is strong in all other respects?","type":"Scenario single select","options":["English as the main language of instruction with planned support for other languages","English and Marathi used meaningfully","Marathi / another familiar language as the main bridge while English develops","A genuinely multilingual approach","Depends on the child's current comfort and the school's transition support"],"required":true},{"id":"C10","m":"C","construct":"D2 — Language & Communication Preferences","text":"Which language outcomes would you want the school to prioritise by the end of Class 2? Choose up to two.","type":"Multi-select (max 2)","options":["Confident English communication","Strong reading/writing in Marathi or home language","Strong Hindi communication","Ability to learn additional languages","Strong reading foundations in whichever language is used for instruction","Confidence communicating across languages"],"required":true},{"id":"C11","m":"C","construct":"D7 — Cultural & International Orientation","text":"Which learning context would you most want to see reflected in examples, stories and classroom projects?","type":"Forced choice with multiple selection","options":["Primarily local / regional life and culture","A balanced mix of Indian contexts and global examples","Strong international / cross-cultural perspectives","Context should vary by subject and topic","No strong preference"],"required":true},{"id":"C12","m":"C","construct":"D7 — Cultural & International Orientation","text":"Which statement best describes your family's preference about cultural and religious observances at school?","type":"Single select","options":["Prefer school to focus on civic / cultural learning without religious observance","Comfortable with inclusive observances from multiple traditions","Prefer observances aligned with our family tradition","Prefer minimal observance and clear opt-out choices","Need to understand the school's actual practice first"],"required":false},{"id":"C13","m":"C","construct":"D8 — Future Educational Flexibility","text":"If your family moved to another Indian state during primary years, how important would it be that the child's school pathway can transition with minimal disruption?","type":"Single select","options":["Essential","Very important","Useful but not decisive","Not a major factor","Unsure"],"required":true},{"id":"C14","m":"C","construct":"D8 — Future Educational Flexibility","text":"If an overseas move became likely in a few years, what would you want to preserve most?","type":"Rank top 2","options":["Continuity with a familiar curriculum pathway","Strong transferable foundational skills","Recognition / transfer documentation","English-medium continuity","Flexibility to enter a different national system","Not relevant / unsure"],"required":false},{"id":"C15","m":"C","construct":"D3 — Social & Emotional Development Priorities","text":"A school has room to improve only one area next year. Which improvement would matter most to your family?","type":"Best-worst / single selection","options":["More individual teacher attention","Stronger peer collaboration and group work","More structured social-emotional learning","Better communication with parents","More opportunities for student voice and independence"],"required":true},{"id":"C16","m":"C","construct":"D3 — Social & Emotional Development Priorities","text":"When your child is settling into a new school, which support would you most want the school to provide?","type":"Situational single select","options":["A consistent adult contact during transition","A gradual settling-in plan with parent communication","Buddy / peer connection","Clear daily routines and visual information","Regular check-ins with the family","A combination based on the child"],"required":true},{"id":"C17","m":"C","construct":"D6 — Creative & Physical Development","text":"If the school timetable is full, which co-curricular area would you most want protected each week?","type":"Single select","options":["Visual / performing arts","Physical education and outdoor play","Music / dance","Making / design / craft","Nature / environmental activities","A rotating mix","No single preference"],"required":true},{"id":"C18","m":"C","construct":"D6 — Creative & Physical Development","text":"How would you prefer a school to organise sport and movement in early primary?","type":"Single select","options":["Daily movement / outdoor play for all children","Several structured sport sessions each week","Choice among different movement activities","Specialist coaching for interested children","A mix of daily movement and occasional structured sport"],"required":true},{"id":"C19","m":"C","construct":"D6 — Creative & Physical Development","text":"Which arts provision would be most meaningful to your family?","type":"Single select","options":["Regular exposure to several art forms","Time to develop one chosen art form","Informal creative work integrated into subjects","Performances / exhibitions and public sharing","No strong preference"],"required":true},{"id":"C20","m":"C","construct":"D4 — Academic Structure & Practice","text":"How would you prefer a school to respond if your child is ahead in one subject but needs more time in another?","type":"Situational single select","options":["Provide differentiated work in each subject","Keep the class together and offer optional extension/support","Provide individual plans after teacher discussion","Use flexible groups that change by topic","Need to know how the school currently handles this"],"required":true},{"id":"C21","m":"C","construct":"D5 — Conceptual & Inquiry-Based Learning","text":"Which classroom evidence would convince you that a school genuinely teaches for understanding rather than memorisation? Choose up to two.","type":"Multi-select (max 2)","options":["Children explain how they reached an answer","Children apply ideas to unfamiliar examples","Children ask and investigate questions","Work samples show revision and improvement","Teacher feedback explains misconceptions","Projects connect ideas across subjects"],"required":true},{"id":"C22","m":"C","construct":"D4 / D5","text":"A school offers frequent tests and detailed marks, while another offers fewer tests but detailed teacher feedback and work portfolios. Which reporting approach would you prefer?","type":"Forced choice","options":["Frequent tests and marks","Fewer tests with feedback and portfolios","A blend of both","Need to see sample reports first"],"required":true},{"id":"C23","m":"C","construct":"D8 — Future Educational Flexibility","text":"How much weight should the school's later-stage pathway (secondary qualifications and transfer options) carry in your decision for Class 1?","type":"Single select","options":["A major factor now","One factor among several","A minor consideration compared with primary experience","I would revisit this before middle school","Unsure"],"required":true},{"id":"C24","m":"C","construct":"D1 / D5","text":"When choosing between a school with a highly consistent routine and one that adapts activities more often to children's interests, which would you visit first?","type":"Forced choice","options":["Consistent routine and predictable sequence","More responsive, interest-led activities","A school showing evidence of both","Neither without observing a class"],"required":true},{"id":"C25","m":"C","construct":"Cross-dimension prioritisation","text":"Imagine your shortlisted schools meet your non-negotiables. Distribute 100 points across the following factors to show what should distinguish the final choice.","type":"Allocation (100 points)","options":["Teaching & learning approach","Foundational academics","Language provision","Social / emotional environment","Arts / sport / enrichment","Later pathway flexibility","Parent communication / school culture"],"required":true},{"id":"D01","m":"D","construct":"D9 — Financial Feasibility","text":"What is the maximum annual amount your family can realistically allocate to this child's schooling, including tuition and compulsory charges?","type":"Single select","options":["Below ₹75,000","₹75,000–₹1.5 lakh","₹1.5–₹2.5 lakh","₹2.5–₹4 lakh","₹4–₹6 lakh","Above ₹6 lakh","Prefer to enter a custom amount","Prefer not to disclose"],"required":true},{"id":"D02","m":"D","construct":"D10 — Geographical & School Practicality","text":"What is the longest one-way journey your child could reasonably manage on a normal school day?","type":"Single select","options":["Up to 15 minutes","16–30 minutes","31–45 minutes","46–60 minutes","More than 60 minutes","Depends on traffic / transport mode"],"required":true},{"id":"D03","m":"D","construct":"D9 — Financial Feasibility","text":"If annual school charges rise over time, what level of increase could your family absorb without needing to change schools?","type":"Single select","options":["No increase beyond inflation / minimal increase","Around 5% per year","Around 5–10% per year","More than 10% if justified","Would reassess each year","Unsure / prefer not to say"],"required":false},{"id":"D04","m":"D","construct":"D9 — Financial Feasibility","text":"If a school is a strong match but costs more than your stated target budget, what should Compass do?","type":"Single select","options":["Exclude it completely","Show it only if it is within a small, specified stretch amount","Show it separately as a stretch option","Ask me before showing any over-budget school"],"required":true},{"id":"D05","m":"D","construct":"D10 — Geographical & School Practicality","text":"Which languages must the school be able to support in everyday communication with your family?","type":"Multi-select","options":["Marathi","Hindi","English","Other language (specify)","No specific requirement"],"required":true},{"id":"D06","m":"D","construct":"D10 — Geographical & School Practicality","text":"What should Compass treat as non-negotiable when filtering schools? Select up to 3, then add any essential requirement.","type":"Multi-select (max 3) + free text","options":["Within commute limit","Within budget","Specific medium / language arrangement","Day school / boarding format","Recognised affiliation / pathway","Specific accessibility or learning support","Transport available","Safety / safeguarding evidence","Other (specify)"],"required":true},{"id":"D07","m":"D","construct":"D10 — Geographical & School Practicality","text":"Would you like to tell us about any accessibility, learning-support or transition arrangements the school needs to discuss with you?","type":"Single select + secure optional detail","options":["No specific request","Yes — contact me privately","I am unsure and would like guidance","Prefer not to answer"],"required":false},{"id":"D08","m":"D","construct":"School discovery / shortlist","text":"Are there any schools or campuses you already want us to include or exclude from your search?","type":"Multi-select / free text","options":["School name","campus/locality","Include / exclude / compare","Not decided"],"required":false}]
+[
+  {
+    "id": "A01",
+    "m": "A",
+    "construct": "Age eligibility / gating",
+    "text": "What is your child's date of birth?",
+    "type": "Date",
+    "options": [
+      "Date picker"
+    ],
+    "required": true
+  },
+  {
+    "id": "A02",
+    "m": "A",
+    "construct": "Admission planning",
+    "text": "For which academic session are you seeking admission?",
+    "type": "Single select",
+    "options": [
+      "2027â€“28",
+      "2028â€“29",
+      "2029â€“30",
+      "Other / undecided"
+    ],
+    "required": true
+  },
+  {
+    "id": "A03",
+    "m": "A",
+    "construct": "Location / feasibility",
+    "text": "Which locality or area should we use as the starting point for school discovery?",
+    "type": "Location",
+    "options": [
+      "City",
+      "locality",
+      "PIN code",
+      "optional map pin"
+    ],
+    "required": true
+  },
+  {
+    "id": "A04",
+    "m": "A",
+    "construct": "School format",
+    "text": "Which arrangements would you genuinely consider? Select all that apply.",
+    "type": "Multi-select",
+    "options": [
+      "Day school",
+      "Day school with extended care",
+      "Day boarding",
+      "Boarding",
+      "Open to discussing options"
+    ],
+    "required": true
+  },
+  {
+    "id": "A05",
+    "m": "A",
+    "construct": "Mobility",
+    "text": "How likely is a change of city or country for your family during the next 5 years?",
+    "type": "Single select",
+    "options": [
+      "Very unlikely",
+      "Possible within the same city",
+      "Possible to another Indian city",
+      "Possible outside India",
+      "Already planned",
+      "Unsure"
+    ],
+    "required": true
+  },
+  {
+    "id": "B01",
+    "m": "B",
+    "construct": "D1 â€” Learning & Exploration Orientation",
+    "text": "Think of a new toy, puzzle or activity your child has not seen before. What do they most often do first?",
+    "type": "Single select",
+    "options": [
+      "Try it immediately",
+      "Watch someone demonstrate",
+      "Ask questions before trying",
+      "Ask an adult to join or guide them",
+      "Move on unless invited",
+      "Response varies by activity"
+    ],
+    "required": true
+  },
+  {
+    "id": "B02",
+    "m": "B",
+    "construct": "D1 â€” Learning & Exploration Orientation",
+    "text": "When an activity does not work on the first attempt, what have you most often observed?",
+    "type": "Single select",
+    "options": [
+      "Try another way independently",
+      "Repeat the same attempt",
+      "Ask for help",
+      "Pause and return later",
+      "Become upset or leave the activity",
+      "Varies / not enough examples"
+    ],
+    "required": true
+  },
+  {
+    "id": "B03",
+    "m": "B",
+    "construct": "D2 â€” Language & Communication Preferences",
+    "text": "In which language(s) does your child most comfortably explain a recent event or tell you what happened during the day?",
+    "type": "Multi-select",
+    "options": [
+      "Marathi",
+      "Hindi",
+      "English",
+      "Other Indian language(s)",
+      "More than one language equally",
+      "Child uses gestures / short phrases / still developing",
+      "Prefer to specify"
+    ],
+    "required": true
+  },
+  {
+    "id": "B04",
+    "m": "B",
+    "construct": "D6 â€” Creative & Physical Development",
+    "text": "Which activities has your child voluntarily returned to more than once in the past month? Select up to 3.",
+    "type": "Multi-select (max 3)",
+    "options": [
+      "Drawing / craft",
+      "Music / dance",
+      "Pretend play / storytelling",
+      "Building / construction",
+      "Outdoor movement / sport",
+      "Nature / collecting / observing",
+      "Books / puzzles",
+      "Digital games / media",
+      "None noticed",
+      "Other"
+    ],
+    "required": true
+  },
+  {
+    "id": "B05",
+    "m": "B",
+    "construct": "D1 â€” Learning & Exploration Orientation",
+    "text": "When your child asks how or why something works, what usually happens next?",
+    "type": "Single select",
+    "options": [
+      "They explore or test it",
+      "They listen to an explanation",
+      "They ask more questions",
+      "They connect it to something they know",
+      "They lose interest quickly",
+      "This is not something I have noticed"
+    ],
+    "required": true
+  },
+  {
+    "id": "B06",
+    "m": "B",
+    "construct": "D3 â€” Social & Emotional Development Priorities",
+    "text": "In a new group of children, what have you most often seen your child do?",
+    "type": "Single select",
+    "options": [
+      "Join play quickly",
+      "Watch first, then join",
+      "Prefer one familiar child",
+      "Prefer adult-led interaction initially",
+      "Choose solitary play",
+      "Varies by setting"
+    ],
+    "required": true
+  },
+  {
+    "id": "B07",
+    "m": "B",
+    "construct": "D4 â€” Academic Structure & Practice",
+    "text": "When following a familiar routine (for example, getting ready or completing a simple activity), what level of reminder does your child usually need?",
+    "type": "Single select",
+    "options": [
+      "Usually follows it independently",
+      "One reminder",
+      "Several reminders",
+      "Needs an adult alongside",
+      "Routine varies / not established"
+    ],
+    "required": true
+  },
+  {
+    "id": "B08",
+    "m": "B",
+    "construct": "D6 â€” Creative & Physical Development",
+    "text": "Which description best fits your child's recent play and movement preferences?",
+    "type": "Single select",
+    "options": [
+      "Usually seeks active movement",
+      "Usually prefers quieter / seated play",
+      "Moves between both",
+      "Prefers adult-led movement",
+      "Depends strongly on setting / energy"
+    ],
+    "required": true
+  },
+  {
+    "id": "B09",
+    "m": "B",
+    "construct": "D2 â€” Language & Communication Preferences",
+    "text": "When an unfamiliar adult speaks to your child in a language they know, what is the usual response?",
+    "type": "Single select",
+    "options": [
+      "Responds comfortably",
+      "Understands but takes time to respond",
+      "Prefers a familiar adult to interpret initially",
+      "Uses another familiar language",
+      "Response varies / not observed"
+    ],
+    "required": true
+  },
+  {
+    "id": "B10",
+    "m": "B",
+    "construct": "D1 â€” Learning & Exploration Orientation",
+    "text": "When your child is interested in a topic, how do they usually engage over several days?",
+    "type": "Single select",
+    "options": [
+      "Return to it repeatedly",
+      "Talk about it but move between interests",
+      "Prefer an adult to extend the activity",
+      "Engage briefly then move on",
+      "Not sure / no clear pattern"
+    ],
+    "required": true
+  },
+  {
+    "id": "C01",
+    "m": "C",
+    "construct": "Classroom approach preference",
+    "text": "Assume two schools are equally safe, have comparable teachers and cost the same. Which classroom approach would you prefer for your child?",
+    "type": "Single select",
+    "options": [
+      "Clear daily structure, planned lessons and regular guided practice",
+      "More exploration, projects and activities led by children's interests",
+      "A planned balance of both",
+      "I would need to understand the actual classroom experience first"
+    ],
+    "optionIds": [
+      "C01_A",
+      "C01_B",
+      "C01_C",
+      "C01_D"
+    ],
+    "required": true,
+    "primaryConstruct": "Classroom approach preference",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "C02",
+    "m": "C",
+    "construct": "Instructional support preference",
+    "text": "Suppose your child understands something in class but struggles to do it independently. What would you most value the teacher doing?",
+    "type": "Single select",
+    "options": [
+      "Provide more guided practice",
+      "Explain the concept in a different way",
+      "Use a practical activity or real-life example",
+      "Give the child time to try again with feedback",
+      "Use a combination depending on the situation"
+    ],
+    "optionIds": [
+      "C02_A",
+      "C02_B",
+      "C02_C",
+      "C02_D",
+      "C02_E"
+    ],
+    "required": true,
+    "primaryConstruct": "Instructional support preference",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "C03",
+    "m": "C",
+    "construct": "Assessment and reporting preference",
+    "text": "At the end of a school term, what would you most like to receive to understand your child's progress?",
+    "type": "Single select",
+    "options": [
+      "Skills achieved and what the child should learn next",
+      "Examples of classwork, projects and activities",
+      "The teacher's observations about participation and development",
+      "Test results, marks and subject-wise areas for improvement",
+      "A combination of these"
+    ],
+    "optionIds": [
+      "C03_A",
+      "C03_B",
+      "C03_C",
+      "C03_D",
+      "C03_E"
+    ],
+    "required": true,
+    "primaryConstruct": "Assessment and reporting preference",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "C04",
+    "m": "C",
+    "construct": "Homework preference",
+    "text": "Which homework arrangement would you prefer for your child in the early primary years?",
+    "type": "Single select",
+    "options": [
+      "Little or no routine homework",
+      "Short practice activities on most school days",
+      "A few larger assignments or projects each week",
+      "Reading and family activities rather than written homework",
+      "It depends on the child's needs and school workload"
+    ],
+    "optionIds": [
+      "C04_A",
+      "C04_B",
+      "C04_C",
+      "C04_D",
+      "C04_E"
+    ],
+    "required": true,
+    "primaryConstruct": "Homework preference",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "C05",
+    "m": "C",
+    "construct": "Language-of-instruction preference",
+    "text": "For the first two years of primary school, which language arrangement would you prefer?",
+    "type": "Single select",
+    "options": [
+      "English as the main teaching language, with support for other languages",
+      "English and the child's familiar regional/home language used meaningfully",
+      "The child's familiar language used as a bridge while English develops",
+      "A multilingual approach",
+      "It depends on the school's language support and my child's comfort"
+    ],
+    "optionIds": [
+      "C05_A",
+      "C05_B",
+      "C05_C",
+      "C05_D",
+      "C05_E"
+    ],
+    "required": true,
+    "primaryConstruct": "Language-of-instruction preference",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "C06",
+    "m": "C",
+    "construct": "Language outcome priorities",
+    "text": "By the end of Class 2, which TWO language outcomes would you most want the school to prioritise?",
+    "type": "Multi-select (max 2)",
+    "options": [
+      "Confident English communication",
+      "Strong reading and writing in the home/regional language",
+      "Strong Hindi communication",
+      "Ability to learn additional languages",
+      "Strong reading foundations in the language used for instruction",
+      "Confidence communicating across languages"
+    ],
+    "optionIds": [
+      "C06_A",
+      "C06_B",
+      "C06_C",
+      "C06_D",
+      "C06_E",
+      "C06_F"
+    ],
+    "required": true,
+    "primaryConstruct": "Language outcome priorities",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "C07",
+    "m": "C",
+    "construct": "Transition and pastoral support preference",
+    "text": "When your child starts a new school, which support would you most value?",
+    "type": "Single select",
+    "options": [
+      "A consistent teacher or adult whom the child can approach",
+      "A gradual settling-in plan with regular parent communication",
+      "A buddy system or help making friends",
+      "Clear routines and predictable daily activities",
+      "Regular check-ins with the family",
+      "A combination depending on the child"
+    ],
+    "optionIds": [
+      "C07_A",
+      "C07_B",
+      "C07_C",
+      "C07_D",
+      "C07_E",
+      "C07_F"
+    ],
+    "required": true,
+    "primaryConstruct": "Transition and pastoral support preference",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "C08",
+    "m": "C",
+    "construct": "Enrichment preference",
+    "text": "If the school timetable is full, which area would you most want the school to protect every week?",
+    "type": "Single select",
+    "options": [
+      "Sports and outdoor play",
+      "Music and dance",
+      "Art, craft and creative activities",
+      "Making, building and design activities",
+      "Nature and environmental activities",
+      "A rotating mix of activities",
+      "No single preference"
+    ],
+    "optionIds": [
+      "C08_A",
+      "C08_B",
+      "C08_C",
+      "C08_D",
+      "C08_E",
+      "C08_F",
+      "C08_G"
+    ],
+    "required": true,
+    "primaryConstruct": "Enrichment preference",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "C09",
+    "m": "C",
+    "construct": "Observable learning-practice preference",
+    "text": "Which TWO things would you most like to see in a classroom?",
+    "type": "Multi-select (max 2)",
+    "options": [
+      "Children explaining how they arrived at an answer",
+      "Children applying what they learned to new situations",
+      "Children asking questions and investigating ideas",
+      "Children improving their work after receiving feedback",
+      "Teachers explaining mistakes and helping children understand them",
+      "Projects connecting different subjects"
+    ],
+    "optionIds": [
+      "C09_A",
+      "C09_B",
+      "C09_C",
+      "C09_D",
+      "C09_E",
+      "C09_F"
+    ],
+    "required": true,
+    "primaryConstruct": "Observable learning-practice preference",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "C10",
+    "m": "C",
+    "construct": "Final shortlist priority",
+    "text": "Suppose the schools you shortlist already meet your essential requirements for fees, location, safety and admission. Which TWO factors should matter most when choosing between them?",
+    "type": "Multi-select (max 2)",
+    "options": [
+      "Teaching approach and classroom experience",
+      "Foundational reading, writing and mathematics",
+      "Language provision",
+      "Social and emotional environment",
+      "Sports, arts and other activities",
+      "Communication with parents and school culture",
+      "Future curriculum continuity and flexibility"
+    ],
+    "optionIds": [
+      "C10_A",
+      "C10_B",
+      "C10_C",
+      "C10_D",
+      "C10_E",
+      "C10_F",
+      "C10_G"
+    ],
+    "required": true,
+    "primaryConstruct": "Final shortlist priority",
+    "questionVersion": "v3.0"
+  },
+  {
+    "id": "D01",
+    "m": "D",
+    "construct": "D9 â€” Financial Feasibility",
+    "text": "What is the maximum annual amount your family can realistically allocate to this child's schooling, including tuition and compulsory charges?",
+    "type": "Single select",
+    "options": [
+      "Below â‚¹75,000",
+      "â‚¹75,000â€“â‚¹1.5 lakh",
+      "â‚¹1.5â€“â‚¹2.5 lakh",
+      "â‚¹2.5â€“â‚¹4 lakh",
+      "â‚¹4â€“â‚¹6 lakh",
+      "Above â‚¹6 lakh",
+      "Prefer to enter a custom amount",
+      "Prefer not to disclose"
+    ],
+    "required": true
+  },
+  {
+    "id": "D02",
+    "m": "D",
+    "construct": "D10 â€” Geographical & School Practicality",
+    "text": "What is the longest one-way journey your child could reasonably manage on a normal school day?",
+    "type": "Single select",
+    "options": [
+      "Up to 15 minutes",
+      "16â€“30 minutes",
+      "31â€“45 minutes",
+      "46â€“60 minutes",
+      "More than 60 minutes",
+      "Depends on traffic / transport mode"
+    ],
+    "required": true
+  },
+  {
+    "id": "D03",
+    "m": "D",
+    "construct": "D9 â€” Financial Feasibility",
+    "text": "If annual school charges rise over time, what level of increase could your family absorb without needing to change schools?",
+    "type": "Single select",
+    "options": [
+      "No increase beyond inflation / minimal increase",
+      "Around 5% per year",
+      "Around 5â€“10% per year",
+      "More than 10% if justified",
+      "Would reassess each year",
+      "Unsure / prefer not to say"
+    ],
+    "required": false
+  },
+  {
+    "id": "D04",
+    "m": "D",
+    "construct": "D9 â€” Financial Feasibility",
+    "text": "If a school is a strong match but costs more than your stated target budget, what should Compass do?",
+    "type": "Single select",
+    "options": [
+      "Exclude it completely",
+      "Show it only if it is within a small, specified stretch amount",
+      "Show it separately as a stretch option",
+      "Ask me before showing any over-budget school"
+    ],
+    "required": true
+  },
+  {
+    "id": "D05",
+    "m": "D",
+    "construct": "D10 â€” Geographical & School Practicality",
+    "text": "Which languages must the school be able to support in everyday communication with your family?",
+    "type": "Multi-select",
+    "options": [
+      "Marathi",
+      "Hindi",
+      "English",
+      "Other language (specify)",
+      "No specific requirement"
+    ],
+    "required": true
+  },
+  {
+    "id": "D06",
+    "m": "D",
+    "construct": "D10 â€” Geographical & School Practicality",
+    "text": "What should Compass treat as non-negotiable when filtering schools? Select up to 3, then add any essential requirement.",
+    "type": "Multi-select (max 3) + free text",
+    "options": [
+      "Within commute limit",
+      "Within budget",
+      "Specific medium / language arrangement",
+      "Day school / boarding format",
+      "Recognised affiliation / pathway",
+      "Specific accessibility or learning support",
+      "Transport available",
+      "Safety / safeguarding evidence",
+      "Other (specify)"
+    ],
+    "required": true
+  },
+  {
+    "id": "D07",
+    "m": "D",
+    "construct": "D10 â€” Geographical & School Practicality",
+    "text": "Would you like to tell us about any accessibility, learning-support or transition arrangements the school needs to discuss with you?",
+    "type": "Single select + secure optional detail",
+    "options": [
+      "No specific request",
+      "Yes â€” contact me privately",
+      "I am unsure and would like guidance",
+      "Prefer not to answer"
+    ],
+    "required": false
+  },
+  {
+    "id": "D08",
+    "m": "D",
+    "construct": "School discovery / shortlist",
+    "text": "Are there any schools or campuses you already want us to include or exclude from your search?",
+    "type": "Multi-select / free text",
+    "options": [
+      "School name",
+      "campus/locality",
+      "Include / exclude / compare",
+      "Not decided"
+    ],
+    "required": false
+  }
+]

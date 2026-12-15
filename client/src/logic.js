@@ -1,13 +1,10 @@
-import { QUESTIONS, qById, DOMAINS, C25_TO_DOMAIN } from './data/meta'
+import { QUESTIONS, qById, DOMAINS } from './data/meta'
 
 export const DEMO_SCORE_NOTE = 'Demo score: illustrative only. Ratings are sample data and the method is not yet validated.'
 
 // ---------- which questions are shown ----------
 export function visibleQuestions(ans) {
-  return QUESTIONS.filter(q => {
-    if (q.id === 'C14') { const a = ans.A05?.v; return a === qById.A05.options[3] || a === qById.A05.options[4] }
-    return true
-  })
+  return QUESTIONS
 }
 const idx = (id, v) => qById[id].options.indexOf(v)
 
@@ -35,11 +32,9 @@ export function budgetMax(ans) {
   return [75000, 150000, 250000, 400000, 600000, Infinity][i] ?? null
 }
 export function familyWeights(ans) {
-  const a = ans.C25?.v
   const w = Object.fromEntries(DOMAINS.map(d => [d.key, 0]))
-  if (!a || ans.C25.miss) { DOMAINS.forEach(d => (w[d.key] = 1 / DOMAINS.length)); return { w, equal: true } }
-  a.forEach((p, i) => (w[C25_TO_DOMAIN[i]] += p / 100))
-  return { w, equal: false }
+  DOMAINS.forEach(d => (w[d.key] = 1 / DOMAINS.length))
+  return { w, equal: true }
 }
 export function ageOnCutoff(dob, session, s) {
   if (!dob || !session) return null
@@ -96,7 +91,7 @@ export function runMatch(ans, schools) {
     }
     if (why.length) return excluded.push({ s, why })
 
-    // Stage 2: weighted by the family's own C25 allocation. Unassessed domains are excluded, never counted as 0.
+    // Stage 2: categorical demo evidence only. Section C priorities are discussed separately and do not create a numeric match score.
     let num = 0, den = 0, assessedW = 0
     DOMAINS.forEach(d => { const v = s.ratings[d.key]; if (v != null) { num += w[d.key] * (v / 5); den += w[d.key]; assessedW += w[d.key] } })
     const fit = den > 0 ? Math.round((num / den) * 100) : null
@@ -126,7 +121,7 @@ export const VISIT_PROMPTS = [
   'Ask for an example project that connects two or more subjects.',
 ]
 export function visitChecklist(ans, item) {
-  const picks = (ans.C21?.v || []).map(o => qById.C21.options.indexOf(o)).filter(i => i >= 0).map(i => VISIT_PROMPTS[i])
+  const picks = (ans.C09?.v || []).map(o => qById.C09.options.indexOf(o)).filter(i => i >= 0).map(i => VISIT_PROMPTS[i])
   const gaps = DOMAINS.filter(d => item.s.ratings[d.key] == null).map(d => `We have not yet assessed “${d.label}” at this campus. Ask the school about it.`)
   return [
     ...picks,
@@ -151,14 +146,22 @@ export function sampleAnswers() {
     A03: { v: { city: 'Pune', locality: 'Baner', pin: '411045' } },
     A04: { v: [qById.A04.options[0], qById.A04.options[1]] }, A05: pick('A05', 2),
     B03: { v: ['Marathi', 'English'] }, B04: { v: [qById.B04.options[0], qById.B04.options[3]] },
-    C08: { v: [55, 45] }, C10: { v: [qById.C10.options[0], qById.C10.options[4]] },
-    C21: { v: [qById.C21.options[0], qById.C21.options[3]] },
-    C25: { v: [25, 25, 15, 10, 10, 5, 10] },
+    C08: { v: qById.C08.options[0] },
+    C09: { v: [qById.C09.options[0], qById.C09.options[3]] },
+    C10: { v: [qById.C10.options[0], qById.C10.options[1]] },
     D01: pick('D01', 3), D02: pick('D02', 1), D03: pick('D03', 1), D04: pick('D04', 2),
     D05: { v: ['English'] }, D06: { v: [qById.D06.options[0], qById.D06.options[1], qById.D06.options[7]] },
     D07: pick('D07', 0),
   })
-  A.C12 = { miss: 'skipped' }
   Object.keys(A).forEach(k => { if (!A[k].miss) { const q = qById[k]; const m = missingFrom(q, A[k].v); if (m) A[k].miss = m } })
+  Object.keys(A).filter(k => k.startsWith('C')).forEach(k => {
+    const q = qById[k]
+    if (!A[k].miss && A[k].v) {
+      const values = Array.isArray(A[k].v) ? A[k].v : [A[k].v]
+      A[k].optionIds = values.map(v => q.optionIds[q.options.indexOf(v)]).filter(Boolean)
+      A[k].questionVersion = q.questionVersion
+      A[k].answeredAt = new Date().toISOString()
+    }
+  })
   return A
 }

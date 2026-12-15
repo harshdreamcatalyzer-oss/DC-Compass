@@ -18,9 +18,6 @@ export const DOMAINS = [
   { key: 'pathway', label: 'Later pathway flexibility' },
   { key: 'culture', label: 'Communication & school culture' },
 ]
-// C25 option index -> campus domain
-export const C25_TO_DOMAIN = ['pedagogy', 'pedagogy', 'language', 'pastoral', 'enrichment', 'pathway', 'culture']
-
 export const RATING_LABELS = {
   0: 'Reviewed, no provision found',
   1: 'Limited documented provision',

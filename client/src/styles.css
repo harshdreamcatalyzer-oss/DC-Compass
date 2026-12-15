@@ -44,9 +44,36 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green2);
 .hint{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.85rem;color:var(--green)}
 .err{color:var(--red);font-size:.9rem;margin:0 0 12px}
 /* questionnaire */
-.q-layout{display:grid;grid-template-columns:minmax(280px,300px) minmax(0,1fr);gap:28px;padding:28px 0 60px;align-items:start}
-@media(max-width:860px){.q-layout{grid-template-columns:1fr;gap:18px}.rail{position:static}}
+.q-layout{display:grid;grid-template-columns:minmax(280px,300px) minmax(0,1fr);gap:28px;max-width:1600px;padding:20px 24px 60px;align-items:start}
 .rail{position:sticky;top:84px;min-width:0}
+@media(max-width:700px){.q-layout{grid-template-columns:1fr;gap:18px}.q-layout .rail{position:static}.q-layout>main{order:1}.q-layout>.rail{order:2}}
+.question-nav{grid-column:1/-1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 16px}
+.question-nav-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:6px}
+.question-nav-head>div:first-child{display:flex;align-items:center;gap:12px;min-width:0}
+.question-nav-head h2{font-size:1rem;margin:0;white-space:nowrap}
+.question-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.76rem}
+.question-legend span{display:inline-flex;align-items:center;gap:5px}
+.question-legend i,.question-number i{font-style:normal;font-weight:700}
+.question-legend i{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center}
+.question-legend i.answered,.question-number.answered i{color:var(--green);background:var(--soft)}
+.question-legend i.not-viewed,.question-number.not-viewed i{color:var(--muted);background:#eee9dd}
+.question-legend i.skipped,.question-number.skipped i{color:#8a5a00;background:var(--amber-soft)}
+.question-nav-actions{display:flex;align-items:center;gap:8px;flex:none}
+.question-groups{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-color:#c9c2b0 transparent}
+.question-group{flex:none;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.question-groups.sectioned{display:block}
+.question-groups.sectioned .question-group{display:flex;align-items:center;gap:10px;width:100%;padding:5px 8px}
+.question-groups.sectioned .question-group h3{margin:0}
+.question-groups.sectioned .question-numbers{flex:1;width:auto;min-width:max-content}
+.question-group.on{border-color:#b9cfc8;background:#fbfdfc}
+.question-group h3{font:600 .72rem Inter,sans-serif;color:var(--muted);margin:0 0 7px;white-space:nowrap}
+.question-numbers{display:flex;gap:5px}
+.question-number{display:flex;flex:1 0 56px;justify-content:center;align-items:center;gap:4px;padding:5px 6px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font:600 .75rem Inter,sans-serif}
+.question-number:hover{background:var(--soft)}
+.question-number i{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;font-size:.68rem}
+.question-number.current{border-color:var(--green2);box-shadow:0 0 0 1px var(--green2)}
+.question-number:focus-visible,.question-nav-actions button:focus-visible{outline:2px solid var(--green2);outline-offset:2px}
+@media(max-width:600px){.question-nav{padding:12px}.question-nav-head{align-items:flex-start;flex-direction:column}.question-nav-actions{width:100%}.question-nav-actions .btn{flex:1}.question-groups{margin-right:-4px}.question-groups.sectioned .question-group{align-items:flex-start;flex-direction:column;gap:6px}}
 .coverage-card{padding:18px}
 .coverage-head{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .coverage-icon{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
@@ -75,9 +102,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green2);
 .module-link-row strong{flex:none;color:var(--green);font-size:.8rem}
 .module-progress{display:block;height:7px;margin-top:5px;border-radius:9px;overflow:hidden;background:#e8e2d3}
 .module-progress i{display:block;height:100%;border-radius:inherit;background:var(--green2);transition:width .3s}
-.coverage-note{font-size:.75rem;line-height:1.45;color:var(--green);background:var(--soft);border-radius:10px;padding:10px 12px;margin:14px 0 0}
 .bar{height:6px;background:#e8e2d3;border-radius:9px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green2));border-radius:9px;transition:width .3s}
-.qcard{padding:32px}@media(max-width:560px){.qcard{padding:22px}}
+.qcard{padding:32px}.q-layout main .qcard{padding:24px}@media(max-width:560px){.qcard{padding:22px}.q-layout main .qcard{padding:20px}}
 .qid{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green2);margin-bottom:10px}
 .qtext{font-family:Fraunces,serif;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.25;margin-bottom:22px;font-weight:500}
 .opts{display:grid;gap:10px}
@@ -87,7 +113,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green2);
 .opt.multi .mk{border-radius:6px}.opt.on .mk{background:var(--green2);border-color:var(--green2)}
 .opt.on .mk::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .opt .rk{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green2);color:#fff;font-weight:600;font-size:.8rem;display:grid;place-items:center}
-.qfoot{display:flex;align-items:center;gap:10px;margin-top:28px;flex-wrap:wrap}
+.qfoot{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
 .alloc-row{display:grid;grid-template-columns:1fr 64px;gap:6px 14px;align-items:center;margin-bottom:16px}
 .alloc-row .lab{font-weight:500}.alloc-row input[type=range]{grid-column:1/2;width:100%;accent-color:var(--green2)}
 .alloc-row input[type=number]{grid-row:1/3;grid-column:2;padding:8px;text-align:center}

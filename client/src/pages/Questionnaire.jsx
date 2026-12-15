@@ -9,7 +9,7 @@ const maxOf = q => { const m = q.type.match(/max (\d)/); return m ? +m[1] : 99 }
 const kindOf = q => q.id === 'D08' ? 'shortlist' : q.type === 'Date' ? 'date' : q.type === 'Location' ? 'location' : q.type.startsWith('Allocation') ? 'alloc' : q.type.startsWith('Rank') ? 'rank' : q.type.startsWith('Multi') ? 'multi' : 'single'
 const needsText = o => /specify|^other$|custom amount/i.test(o)
 const clean = o => o.replace(/\. Must total 100\.$/, '')
-const SENSITIVE = ['C12', 'D01', 'D07']
+const SENSITIVE = ['D01', 'D07']
 const NO_SKIP = ['A01', 'A02']
 
 function complete(q, d) {
@@ -24,6 +24,8 @@ function complete(q, d) {
     default: return !!d.v && (!/custom amount/i.test(d.v) || +d.extra > 0)
   }
 }
+
+const hasResponse = answer => answer && Object.prototype.hasOwnProperty.call(answer, 'v')
 
 export default function Questionnaire({ session }) {
   const nav = useNavigate()
@@ -41,6 +43,9 @@ export default function Questionnaire({ session }) {
   const draft = q ? drafts[cur] ?? (saved && !saved.miss ? saved : initial(q)) : null
   const setDraft = d => setDrafts(p => ({ ...p, [cur]: d }))
   useEffect(() => { window.scrollTo(0, 0) }, [cur])
+  useEffect(() => {
+    if (q && !fam.viewed?.includes(q.id)) persist({ ...fam, viewed: [...(fam.viewed || []), q.id] })
+  }, [q?.id])
 
   const persist = f => { setFam(f); saveFamily(session.email, f) }
   const go = (key, answers = fam.answers) => persist({ ...fam, answers, step: key })
@@ -51,16 +56,38 @@ export default function Questionnaire({ session }) {
 
   function save() {
     const a = { ...draft }
+    if (q.m === 'C') {
+      if (a.v) a.optionIds = optionIdsFor(q, a.v)
+      a.questionVersion = q.questionVersion
+      a.answeredAt = new Date().toISOString()
+    }
     const m = missingFrom(q, a.v); if (m) a.miss = m; else delete a.miss
     next({ ...fam.answers, [q.id]: a })
   }
-  function skip(code) { next({ ...fam.answers, [q.id]: { miss: code || (q.id === 'C14' ? 'not_applicable' : 'skipped') } }) }
-  function finish() { persist({ ...fam, done: true, step: 'review' }); nav('/app/report') }
+  function skip(code) { next({ ...fam.answers, [q.id]: {
+    miss: code || 'skipped',
+    ...(q.m === 'C' ? { questionVersion: q.questionVersion, answeredAt: new Date().toISOString() } : {}),
+  } }) }
+  function finish(answers = fam.answers) { persist({ ...fam, answers, done: true, step: 'review' }); nav('/app/report') }
+  function submitNow() {
+    let answers = fam.answers
+    if (q && draft && complete(q, draft)) {
+      const answer = { ...draft }
+      if (q.m === 'C') {
+        if (answer.v) answer.optionIds = optionIdsFor(q, answer.v)
+        answer.questionVersion = q.questionVersion
+        answer.answeredAt = new Date().toISOString()
+      }
+      const missing = missingFrom(q, answer.v)
+      if (missing) answer.miss = missing
+      else delete answer.miss
+      answers = { ...answers, [q.id]: answer }
+    }
+    finish(answers)
+  }
 
   // progress
-  const excludedIds = Object.keys(qById).filter(id =>
-    (id === 'C14' && !qs.some(x => x.id === id)) || fam.answers[id]?.miss === 'not_applicable'
-  )
+  const excludedIds = Object.keys(qById).filter(id => fam.answers[id]?.miss === 'not_applicable')
   const modStats = Object.keys(MODULES).map(m => {
     const L = qs.filter(x => x.m === m && fam.answers[x.id]?.miss !== 'not_applicable')
     return { m, n: L.filter(x => fam.answers[x.id] && !fam.answers[x.id].miss).length, t: L.length }
@@ -69,9 +96,23 @@ export default function Questionnaire({ session }) {
   const eligible = modStats.reduce((n, s) => n + s.t, 0)
   const coveragePct = eligible ? Math.round((answered / eligible) * 100) : 0
   const curMod = cur.startsWith('intro:') ? cur.slice(6) : q?.m
+  const previousAnswered = steps.slice(0, i).reverse().find(key =>
+    qById[key] && hasResponse(fam.answers[key])
+  )
 
   return (
     <div className="wrap q-layout">
+      <QuestionNavigator
+        questions={qs}
+        answers={fam.answers}
+        viewed={fam.viewed || []}
+        current={q?.id}
+        curMod={curMod}
+        previousAnswered={previousAnswered}
+        onJump={go}
+        onPrevious={() => previousAnswered && go(previousAnswered)}
+        onSubmit={submitNow}
+      />
       <aside className="rail">
         <Link to="/app" className="small" style={{ display: 'inline-block', marginBottom: 14 }}>← Back to home</Link>
         <CoverageCard answered={answered} eligible={eligible} pct={coveragePct} stats={modStats} excludedIds={excludedIds} curMod={curMod} onSelect={selectModule} />
@@ -102,6 +143,66 @@ export default function Questionnaire({ session }) {
         {cur === 'review' && <Review fam={fam} qs={qs} modStats={modStats} jump={k => go(k)} back={back} finish={finish} />}
       </main>
     </div>
+  )
+}
+
+function QuestionNavigator({ questions, answers, viewed, current, curMod, previousAnswered, onJump, onPrevious, onSubmit }) {
+  const statusOf = id => hasResponse(answers[id])
+    ? 'answered'
+    : (viewed.includes(id) && id !== current) || answers[id]
+      ? 'skipped'
+      : 'not-viewed'
+  const modules = curMod ? [curMod] : Object.keys(MODULES)
+
+  return (
+    <nav className="question-nav" aria-label="Question navigation">
+      <div className="question-nav-head">
+        <div>
+          <h2>Questions</h2>
+          <div className="question-legend" aria-label="Question status legend">
+            <span><i className="answered" aria-hidden="true">✓</i> Answered</span>
+            <span><i className="not-viewed" aria-hidden="true">○</i> Not Viewed</span>
+            <span><i className="skipped" aria-hidden="true">↷</i> Skipped</span>
+          </div>
+        </div>
+        <div className="question-nav-actions">
+          <button type="button" className="btn ghost sm" onClick={onPrevious} disabled={!previousAnswered}>
+            Last answered
+          </button>
+          <button type="button" className="btn amber sm" onClick={onSubmit}>Submit now</button>
+        </div>
+      </div>
+      <div className={'question-groups' + (curMod ? ' sectioned' : '')}>
+        {modules.map(module => {
+          const sectionQuestions = questions.filter(question => question.m === module)
+          if (!sectionQuestions.length) return null
+          return (
+            <section className={'question-group' + (module === curMod ? ' on' : '')} key={module} aria-label={`${module}: ${MODULES[module].title}`}>
+              <h3>{module} · {MODULES[module].title}</h3>
+              <div className="question-numbers">
+                {sectionQuestions.map(question => {
+                  const status = statusOf(question.id)
+                  return (
+                    <button
+                      type="button"
+                      key={question.id}
+                      className={`question-number ${status}${current === question.id ? ' current' : ''}`}
+                      onClick={() => onJump(question.id)}
+                      aria-label={`${question.id}, ${status === 'not-viewed' ? 'Not Viewed' : status === 'answered' ? 'Answered' : 'Skipped'}${current === question.id ? ', current question' : ''}`}
+                      aria-current={current === question.id ? 'step' : undefined}
+                      title={`${question.id} · ${status === 'not-viewed' ? 'Not Viewed' : status === 'answered' ? 'Answered' : 'Skipped'}`}
+                    >
+                      <span>{question.id}</span>
+                      <i aria-hidden="true">{status === 'answered' ? '✓' : status === 'not-viewed' ? '○' : '↷'}</i>
+                    </button>
+                  )
+                })}
+              </div>
+            </section>
+          )
+        })}
+      </div>
+    </nav>
   )
 }
 
@@ -142,7 +243,6 @@ function CoverageCard({ answered, eligible, pct, stats, excludedIds, curMod, onS
           )
         })}
       </nav>
-      <p className="coverage-note">No child or school scores are computed here. Coverage informs your confidence tier after you run Stage 1 filters.</p>
     </section>
   )
 }
@@ -155,6 +255,14 @@ function initial(q) {
     case 'shortlist': return { v: { text: '', intent: 'Compare' } }
     default: return { v: '' }
   }
+}
+
+function optionIdsFor(q, value) {
+  const values = Array.isArray(value) ? value : [value]
+  return values.map(v => {
+    const i = q.options.indexOf(v)
+    return i >= 0 ? q.optionIds?.[i] : null
+  }).filter(Boolean)
 }
 
 function Input({ q, d, set }) {
@@ -192,7 +300,6 @@ function Input({ q, d, set }) {
   return <div>
     {multi && <p className="muted small">{max < 99 ? `Choose up to ${max}.` : 'Choose all that apply.'}{max < 99 && ` (${d.v.length} chosen)`}</p>}
     {q.id === 'D07' && <p className="sens">Optional. If you choose “contact me privately”, a counsellor will follow up. We never ask for a diagnosis.</p>}
-    {q.id === 'C12' && <p className="sens">Optional and sensitive. We use this only as a school-practice preference. We never infer or store anyone’s religion.</p>}
     <div className="opts">{o.map(x => <button key={x} className={'opt' + (multi ? ' multi' : '') + (vals.includes(x) ? ' on' : '')} onClick={() => toggle(x)}><span className="mk" /><span>{clean(x)}</span></button>)}</div>
     {textOpt && <div className="field" style={{ marginTop: 14 }}><label className="f">{/custom/i.test(textOpt) ? 'Annual amount in ₹' : 'Please specify'}</label><input type={/custom/i.test(textOpt) ? 'number' : 'text'} value={d.extra || ''} onChange={e => up({ extra: e.target.value })} /></div>}
   </div>

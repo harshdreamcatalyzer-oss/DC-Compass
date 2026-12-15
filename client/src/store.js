@@ -22,7 +22,7 @@ export function loginParent(email, pass) {
 export const loginAdmin = (email, pass) => (email === ADMIN.email && pass === ADMIN.pass ? { role: 'admin', email, label: 'Admin' } : null)
 
 // One shared answer set per family account (both parents answer together).
-export const getFamily = email => get('dc_family_' + email, { consent: false, answers: {}, step: 0, done: false })
+export const getFamily = email => get('dc_family_' + email, { consent: false, answers: {}, viewed: [], step: 0, done: false })
 export const saveFamily = (email, f) => set('dc_family_' + email, f)
 
 export const getSchools = () => get('dc_schools', SAMPLE_SCHOOLS)

@@ -2,7 +2,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { getFamily, getSchools } from '../store'
 import { qById, DOMAINS, RATING_LABELS, curName, CURRICULA } from '../data/meta'
 import { runMatch, coverage, confidence, visitChecklist, allIn, DEMO_SCORE_NOTE } from '../logic'
-import { Donut, Ring, PALETTE } from '../components/ui'
+import { Ring, PALETTE } from '../components/ui'
 
 const inr = n => '₹' + Number(n).toLocaleString('en-IN')
 const A = (ans, id) => { const a = ans[id]; if (!a || a.miss) return null; return Array.isArray(a.v) ? a.v.join(', ') : a.v }
@@ -16,8 +16,6 @@ export default function Report({ session }) {
   const schools = getSchools()
   const m = runMatch(ans, schools)
   const loc = ans.A03?.v
-  const c25 = ans.C25 && !ans.C25.miss ? qById.C25.options.map((o, i) => ({ label: o, value: ans.C25.v[i] })).filter(x => x.value > 0) : []
-  const c08 = ans.C08 && !ans.C08.miss ? ans.C08.v : null
   const top = m.eligible[0]
   const pathways = CURRICULA.map(c => ({ ...c, n: m.eligible.filter(x => x.s.curriculum === c.id).length })).filter(c => c.n)
 
@@ -48,16 +46,15 @@ export default function Report({ session }) {
         <h2><span className="num">1</span>What matters most to you</h2>
         <div className="grid2">
           <div className="card" style={{ display: 'flex', gap: 22, alignItems: 'center', flexWrap: 'wrap' }}>
-            {c25.length ? <>
-              <Donut data={c25} />
-              <div className="legend" style={{ flex: 1, minWidth: 200 }}>{c25.map((x, i) => <div key={x.label}><i style={{ background: PALETTE[qById.C25.options.indexOf(x.label) % PALETTE.length] }} />{x.label}<b>{x.value}</b></div>)}</div>
-            </> : <p className="muted">You skipped the priority allocation, so schools are compared with equal weight on every area.</p>}
+            {A(ans, 'C10') ? <>
+              <h3 style={{ margin: 0, width: '100%' }}>Final shortlist priorities</h3>
+              <div className="legend" style={{ flex: 1, minWidth: 200 }}>{ans.C10.v.map((label, i) => <div key={label}><i style={{ background: PALETTE[i % PALETTE.length] }} />{label}</div>)}</div>
+            </> : <p className="muted">No final shortlist priorities were provided, so no priority theme is inferred.</p>}
           </div>
           <div className="card">
             <h3>In your words</h3>
-            {c08 && <><p className="small muted" style={{ margin: '0 0 4px' }}>Classroom time you’d prefer</p><div className="stack"><i style={{ width: c08[0] + '%', background: PALETTE[0] }} /><i style={{ width: c08[1] + '%', background: PALETTE[1] }} /></div><p className="small">{c08[0]}% teacher-guided · {c08[1]}% independent / small-group exploration</p></>}
             <div className="qa" style={{ gridTemplateColumns: '1fr', marginTop: 6 }}>
-              {['C01', 'C07', 'C09', 'C22'].map(id => A(ans, id) && <div key={id}><small>{qById[id].text}</small>{A(ans, id)}</div>)}
+              {['C01', 'C02', 'C03', 'C05', 'C06', 'C07', 'C09'].map(id => A(ans, id) && <div key={id}><small>{qById[id].text}</small>{A(ans, id)}</div>)}
             </div>
           </div>
         </div>

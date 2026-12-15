@@ -16,6 +16,7 @@ export default function AdminSchools() {
       <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', marginBottom: 22 }}>
         <div style={{ flex: 1 }}><h1 style={{ fontSize: '2rem', margin: 0 }}>Schools</h1><p className="muted small" style={{ margin: 0 }}>{schools.length} campuses · changes appear instantly in parents’ reports on this browser</p></div>
         <input type="text" placeholder="Search schools…" value={q} onChange={e => setQ(e.target.value)} style={{ width: 220 }} />
+        <Link to="/admin/discovery" className="btn ghost">Discover sources</Link>
         <Link to="/admin/schools/new" className="btn">+ Add school</Link>
       </div>
       <div className="card tablewrap" style={{ padding: 8 }}>

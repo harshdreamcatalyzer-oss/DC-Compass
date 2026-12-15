@@ -20,7 +20,7 @@ export default function Landing() {
         </div>
       </section>
       <section className="principles">
-        <div><h3>You set the weights</h3><p className="muted small">You split 100 points across what matters most. Schools are compared on your priorities, not ours.</p></div>
+        <div><h3>You state priorities clearly</h3><p className="muted small">Choose your preferences and final shortlist priorities. Hard requirements are filtered separately from soft preferences.</p></div>
         <div><h3>Evidence, not marketing</h3><p className="muted small">Every school rating comes with a source. Anything we have not checked is shown as “Not assessed”, never guessed.</p></div>
         <div><h3>Not a verdict on your child</h3><p className="muted small">We never label children. Your observations only shape the questions to ask on a school visit.</p></div>
       </section>
